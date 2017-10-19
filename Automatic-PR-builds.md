@@ -15,7 +15,8 @@ building of x3dom whenever a PR is received against it. This is all
 done on the travis ci service. The build is then deployed to
 http://x3dom-builds.surge.sh/latest and http://x3dom-builds.surge.sh/build_x . The
 10 most recent builds are kept under build_0 to build_9.
-http://x3dom-builds.surge.sh provides a listing of all builds.
+http://x3dom-builds.surge.sh provides a listing of all builds. The commit_xxx and PR_NUMBER_**
+files link directly back to Github.
 
 (I may separate out the latest, most recently requested build to its
 own domain: x3dom-testing.surge.sh . This would be easy to do.)
@@ -24,9 +25,7 @@ It will be useful to try this build service by just retargeting
 existing PRs from the main master branch to the andreasplesch/BuildPR
 branch. travis and/or github may behave differently when dealing with
 PRs from forks other than the owner's. Any feedback and ideas for
-improvement are welcome,
-
-Andreas
+improvement are welcome and may be submitted as issues.
 
 PS: it is possible to submit a PR which modifies the build script and
 thereby allows uploading of arbitrary content. So you can only really
