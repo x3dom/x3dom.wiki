@@ -1,3 +1,5 @@
+# Introduction
+
 Using github it is convenient to fork x3dom and then use the online
 editor to work on the code. To test and use the new code, it is
 preferable to build the x3dom.js distribution with the manage.py build
@@ -7,8 +9,10 @@ the results. Before submitting a pull request to the main master
 branch, it is also necessary to test the new code, preferably by
 building a new x3dom.js .
 
-To help with the building step, I am setting up a special BuildPR
-branch on my github X3DOM branch
+# The BuildPR branch
+
+To help with the building step, there is a special BuildPR
+branch on the andreasplesch/github X3DOM fork
 (https://github.com/andreasplesch/x3dom/tree/BuildPR). The BuildPR
 branch is synced with the main master branch and triggers automatic
 building of x3dom whenever a PR is received against it. This is all
@@ -25,7 +29,20 @@ It will be useful to try this build service by just retargeting
 existing PRs from the main master branch to the andreasplesch/BuildPR
 branch. travis and/or github may behave differently when dealing with
 PRs from forks other than the owner's. Any feedback and ideas for
-improvement are welcome and may be submitted as issues.
+improvement are welcome and may be submitted as issues to the andreasplesch fork.
+
+# Workflow
+
+1. fork x3dom/x3dom if not already
+2. sync my/x3dom/master with x3dom/x3dom/master by (reversed) PR if necessary
+3. create new feature branch ("fixSomething") from master
+4. work in new branch
+5. submit PR against andreasplesch/x3dom/BuildPR
+6. checks and building are automatically started as indicated by message on PR page
+7. wait 5 minutes or so until checks have passed an building is finished.
+8. use build from x3dom-builds.surge.sh in test scene. bl.ocks.org, glitch.com, fsfiddle are convenient.
+9. Submit PR tested to x3dom/x3dom/master
+ 
 
 PS: it is possible to submit a PR which modifies the build script and
 thereby allows uploading of arbitrary content. So you can only really
