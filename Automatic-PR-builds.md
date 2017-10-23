@@ -41,7 +41,7 @@ improvement are welcome and may be submitted as issues to the andreasplesch fork
 6. checks and building are automatically started as indicated by message on PR page
 7. wait 5 minutes or so until checks have passed an building is finished.
 8. use build from x3dom-builds.surge.sh in test scene. bl.ocks.org via gist, glitch.com, or fsfiddle are convenient.
-9 iterate if necessary
+9. iterate if necessary
 10. Submit PR to x3dom/x3dom/master along with test scene
  
 
