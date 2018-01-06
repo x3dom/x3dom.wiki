@@ -1,4 +1,4 @@
-Welcome to the x3dom developer wiki. On this wiki you will find important information about how to contribute to X3DOM. If you are a developer who wants to build something using X3DOM, the [developer documentation](http://doc.x3dom.org) is the right point to start. Alternatively, [documentation](https://paulmasson.github.io/x3dom-docs/) with updates from the master branch is also [available](https://paulmasson.github.io/x3dom-docs/).
+Welcome to the x3dom developer wiki. On this wiki you will find important information about how to contribute to X3DOM. If you are a developer who wants to build something using X3DOM, the [developer documentation](http://doc.x3dom.org) is the right point to start. Alternatively, updated [documentation](https://paulmasson.github.io/x3dom-docs/) generated from the master branch is also [available](https://paulmasson.github.io/x3dom-docs/).
 ## Contributing
 
 If you would like to contribute to X3DOM, there are severals ways you can do this. First you should subscribe to the developers mailing list, where the developers of X3DOM discuss the development of the library itself.
