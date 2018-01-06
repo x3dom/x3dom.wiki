@@ -1,4 +1,4 @@
-Welcome to the x3dom developer wiki. On this wiki you will find important information about how to contribute to X3DOM. If you are a developer who wants to build something using X3DOM, the [developer documentation](http://www.x3dom.org/?page_id=2097) is the right point to start.
+Welcome to the x3dom developer wiki. On this wiki you will find important information about how to contribute to X3DOM. If you are a developer who wants to build something using X3DOM, the [developer documentation](http://doc.x3dom.org) is the right point to start.
 
 ## Contributing
 
