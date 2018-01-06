@@ -1,8 +1,7 @@
-Welcome to the x3dom developer wiki. On this wiki you will find important information about how to contribute to X3DOM. If you are a developer who wants to build something using X3DOM, the [developer documentation](http://doc.x3dom.org) is the right point to start.
-
+Welcome to the x3dom developer wiki. On this wiki you will find important information about how to contribute to X3DOM. If you are a developer who wants to build something using X3DOM, the [developer documentation](http://doc.x3dom.org) is the right point to start. 
 ## Contributing
 
-If you would like to contribute to X3DOM, there are severals ways you can do this. First you should subscribe to the developers mailing list, where the developers of X3DOM discuss the development of the library itself. 
+If you would like to contribute to X3DOM, there are severals ways you can do this. First you should subscribe to the developers mailing list, where the developers of X3DOM discuss the development of the library itself.
 
 ## Need help?
 If you want to use X3DOM and seek help and exchange of knowledge, please use the x3dom-users mailing list or the forums. Beginner questions usually have been asked already and in many cases the mailinglist or forum archives provide quick answers to many questions. 
@@ -32,7 +31,7 @@ The GitHub issue tracker does not allow to upload files. However, there's a serv
 https://gist.github.com/
 Just copy and paste your file contents there and then copy the Gist URL into the issues form.
 
-It immensely helps us if you can provide a small test or live web page illustrating your problem. So, if you have webspace and can upload and post the URL with your issue, the chances we will have a look at it increase.
+It immensely helps us if you can provide a small test or live web page illustrating your problem. So, if you can post the URL of a jsfiddle/codepen/glitch etc. with your issue, the chances we will have a look at it increase.
 
 ## Contributors guide
 
