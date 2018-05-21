@@ -50,3 +50,7 @@ Note: This section will be part of the official docs in the future:
 
 ## [[Continuous Integration]]
 
+* [Introduction](../Continuous-Integration#introduction)
+* [Workflow](../Continuous-Integration#workflow)
+* [Future](../Continuous-Integration#future)
+
