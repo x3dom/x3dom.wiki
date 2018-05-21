@@ -1,4 +1,4 @@
-Welcome to the x3dom developer wiki. On this wiki you will find important information about how to contribute to X3DOM. If you are a developer who wants to build something using X3DOM, the [developer documentation](http://doc.x3dom.org) is the right point to start. Alternatively, updated [documentation](https://paulmasson.github.io/x3dom-docs/) generated from the master branch is also [available](https://paulmasson.github.io/x3dom-docs/).
+Welcome to the x3dom developer wiki. On this wiki you will find important information about how to contribute to X3DOM. If you are a developer who wants to build something using X3DOM, the [developer documentation](http://doc.x3dom.org) is the right point to start. Alternatively, updated [documentation](https://x3dom-dev.surge.sh/latest/doc) generated from the master branch is also [available](https://x3dom-dev.surge.sh/latest/doc).
 
 The [[Documentation addendum]] wiki page fills in a few gaps in the main documentation site. 
 
@@ -47,3 +47,6 @@ Note: This section will be part of the official docs in the future:
 * [[Automatic PR builds]]
 * [[Contributing your changes]]
 * [[Useful resources]]
+
+## [[Continuous Integration]]
+
