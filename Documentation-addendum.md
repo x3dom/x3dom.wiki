@@ -1,10 +1,14 @@
 # Addendum to documentation
 
-Some runtime methods and events are missing from the documentation section on http://doc.x3dom.org. This page attempts to incrementally fill in gaps in documentation. Please feel free to expand. 
+This page documents new functionality and attempts to incrementally fill in gaps in documentation. Please feel free to expand. 
+
+## Prototypes
+
+X3D Prototypes allow defining and using your own fully functional custom nodes. x3dom has experimental support for X3D Prototypes and adds x3dom custom capabilities. See the [[Prototypes]] page for details.
 
 ## Events
 
-
+Some events are missing from the documentation section on http://doc.x3dom.org. 
 
 ### onload
 
@@ -20,6 +24,8 @@ https://github.com/x3dom/x3dom/issues/632
 https://github.com/x3dom/x3dom/issues/638
 
 ## Runtime
+
+Some additional runtime methods are available.
 
 https://doc.x3dom.org/author/runtime.html
 
