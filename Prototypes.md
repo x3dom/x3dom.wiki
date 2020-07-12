@@ -17,3 +17,5 @@ Two main element tags are provided to first define a new node, and then use the 
 ## X3DOM specific capabilities
 
 ## Annotated Example
+
+## Implementation notes
