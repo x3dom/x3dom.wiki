@@ -24,28 +24,9 @@ https://www.web3d.org/documents/specifications/19775-1/V3.3/Part01/concepts.html
 
 https://www.web3d.org/documents/specifications/19775-1/V3.3/Part01/components/core.html#PROTOStatement
 
-## DEF/USE vs. Prototypes
-
-Prototypes enable multiple reuse of nodes defined in a `<ProtoDeclare>` statement. Similarly, the `DEF/USE` pattern also allows multiple reuse of nodes. In fact, sometimes a `<ProtoDeclare/> <ProtoInstance/>` sequence can be recast as a `DEF/USE` sequence. If that is possible, `DEF/USE` is less resource costly and may be preferred as a more concise solution. But often this is not possible. Prototypes can be parametrized, eg. can generate different outcomes based on input fields which is not possible by simple `DEF/USE`. However, it is possible that a scene only uses one or a few different parameter values for its ProtoInstances which makes `DEF/USE` a potentially interesting alternative. Prototypes can also contain internal event routing and logic which is not possible with `DEF/USE`.
-
-## X3DOM specific capabilities
-
-The x3dom prototype implementation attempts to fully support the X3D standard specification. In addition, it adds x3dom specific capabilities. These consist of a much more concise and natural syntax for ProtoInstances, and DOM manipulation and DOM event support for elements written in the concise syntax.
-
-### Concise ProtoInstance syntax
-
-In place of the standard `<ProtoInstance name='myNode'>` followed by `<fieldValue name='field1' value='value1'>` syntax, one can simply provide the more natural syntax `<myNode field1=value1>` following the syntax for all built-in nodes. An example would be `<twocolortable legColor='1 0 0'/>`. In fact, x3dom translates the standard syntax to the concise syntax and appends the concise element in the DOM first before it processes the instance further. That means that a DOM node with the concise syntax is always availabe, either directly provided by the scene author or generated from the standard syntax. 
-
-### DOM attribute and node mutation
-
-Just like built-in nodes, instances of new Proto nodes can be modified, removed or created using DOM attribute methods and DOM node methods. This capability _only_ applies to elements using the _concise_ syntax. Continueing the example,
-```js
-table = document.querySelector('twocolortable');
-table.setAttribute('legColor', '0 0 1');
-``` 
-would change the legColor to blue.
-
 ## Annotated Example
+
+The example is augmented from https://www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/PrototypeIndex.html
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -65,18 +46,47 @@ would change the legColor to blue.
   </head>
   <Scene>
     <WorldInfo title='Prototype.x3d'/>
+```
+
+The Prototype declaration begins. The name identifies the new node, both here and for ProtoInstance tags.
+
+```xml
     <ProtoDeclare name='TwoColorTable'>
+```
+
+The ProtoInterface element defines the fields of the new node. `legColor` and `topColor` will be available for ROUTES and are of type SFColor. Input fields should be assigned a default value, with the value attribute.
+
+```xml
+
       <ProtoInterface>
         <field accessType='inputOutput' name='legColor' type='SFColor' value='.8 .4 .7'/>
         <field accessType='inputOutput' name='topColor' type='SFColor' value='.6 .6 .1'/>
       </ProtoInterface>
+```
+
+The ProtoBody element is the meat of the prototype and defines its function in terms of other existing nodes. Apart from native nodes, these can include instances of other Prototypes, even ones declared within the ProtoBody, but cannot include instances of itself.
+
+```xml
+
       <ProtoBody>
+```
+
+The first node in the ProtoBody is special. It determines the type of the new node, here `<Transform>`, a `<X3DChildNode>`. The new node can be inserted into a scene graph whereever its type node, the first node, could be inserted. Here, the new node can be inserted as a child of grouping nodes.
+
+```xml
+
         <Transform>
           <Transform translation='0.0 0.6 0.0'>
             <!-- table top -->
             <Shape>
               <Appearance>
                 <Material DEF='TableTopMaterial'>
+```
+
+The `<IS> <connect>` construct links the fields defined in the `<ProtoInterface>` above - the `protoField` - with a field of the parent element, the `nodeField`. Here the `<Material>` `diffuseColor` field is linked with the `topColor` field of the new node. A protoField can be linked to nodeFields of multiple nodes. 
+
+```xml
+
                   <IS>
                     <connect nodeField='diffuseColor' protoField='topColor'/>
                   </IS>
@@ -87,6 +97,12 @@ would change the legColor to blue.
           </Transform>
           <Transform translation='-0.5 0.0 -0.5'>
             <!-- first table leg -->
+```
+
+DEF/USE names inside a ProtoBody have their own name scope. That means the naming does not conflict with names outside of the ProtoBody and that the named nodes cannot be referenced or accessed from outside the ProtoBody.
+
+```xml
+
             <Shape DEF='Leg'>
               <Appearance>
                 <Material DEF='LegMaterial' diffuseColor='1.0 0.0 0.0'>
@@ -117,7 +133,19 @@ would change the legColor to blue.
     </ProtoDeclare>
     <!-- End of prototype -->
     <!-- The prototype is now defined. Although it contains a number of nodes, only the legColor and topColor fields are public. Instead of using the default legColor and topColor, this instance of the table has red legs and a green top: -->
+```
+
+The new node is defined and can now be instanced with the ProtoInstance element. The name attribute references the ProtoDeclare element of the same name, to create a node of this new node type. The new node gets a DEF name so we can route field events to it later.
+
+```xml
+
     <ProtoInstance DEF='animatedTable' name='TwoColorTable'>
+```
+
+The child fieldValue elements are the (verbose) way to provide values for new node's fields.
+
+```xml
+
       <fieldValue name='legColor' value='1 0 0'/>
       <fieldValue name='topColor' value='0 1 0'/>
     </ProtoInstance>
@@ -125,6 +153,12 @@ would change the legColor to blue.
 	<TimeSensor DEF='Timer' cycleInterval='5' loop='true'/>
 	<ColorInterpolator DEF='ColorChanger' key='0 0.3333 0.6666 1' keyValue='1 0 0 0 1 0 0 0 1 1 0 0'/>
 	<ROUTE fromField='fraction_changed' fromNode='Timer' toField='set_fraction' toNode='ColorChanger'/>
+```
+
+We can simply route colors generated by the `<ColorInterpolator>` to a SFColor field of the new node.
+
+```xml
+
 	<ROUTE fromField='value_changed' fromNode='ColorChanger' toField='set_legColor' toNode='animatedTable'/>
     
 	<NavigationInfo type='"EXAMINE"'/>        
@@ -132,6 +166,30 @@ would change the legColor to blue.
   </Scene>
 </X3D>
 ```
+
+This is fairly basic example. It only uses the first node of a ProtoBody. It is possible to use additional helper nodes to add logic or animation. These additional nodes will never be rendered.
+
+## DEF/USE vs. Prototypes
+
+Prototypes enable multiple reuse of nodes defined in a `<ProtoDeclare>` statement. Similarly, the `DEF/USE` pattern also allows multiple reuse of nodes. In fact, sometimes a `<ProtoDeclare/> <ProtoInstance/>` sequence can be recast as a `DEF/USE` sequence. If that is possible, `DEF/USE` is less resource costly and may be preferred as a more concise solution. But often this is not possible. Prototypes can be parametrized, eg. can generate different outcomes based on input fields which is not possible by simple `DEF/USE`. However, it is possible that a scene only uses one or a few different parameter values for its ProtoInstances which makes `DEF/USE` a potentially interesting alternative. Prototypes can also contain internal event routing and logic which is not possible with `DEF/USE`.
+
+## X3DOM specific capabilities
+
+The x3dom prototype implementation attempts to fully support the X3D standard specification. In addition, it adds x3dom specific capabilities. These consist of a much more concise and natural syntax for ProtoInstances, and DOM manipulation and DOM event support for elements written in the concise syntax.
+
+### Concise ProtoInstance syntax
+
+In place of the standard `<ProtoInstance name='myNode'>` followed by `<fieldValue name='field1' value='value1'>` syntax, one can simply provide the more natural syntax `<myNode field1=value1>` following the syntax for all built-in nodes. An example would be `<twocolortable legColor='1 0 0'/>`. In fact, x3dom translates the standard syntax to the concise syntax and appends the concise element in the DOM first before it processes the instance further. That means that a DOM node with the concise syntax is always availabe, either directly provided by the scene author or generated from the standard syntax. 
+
+### DOM attribute and node mutation
+
+Just like built-in nodes, instances of new Proto nodes can be modified, removed or created using DOM attribute methods and DOM node methods. This capability _only_ applies to elements using the _concise_ syntax. Continueing the example,
+```js
+table = document.querySelector('twocolortable');
+table.setAttribute('legColor', '0 0 1');
+``` 
+would change the legColor to blue.
+
 
 ## Concise syntax
 
