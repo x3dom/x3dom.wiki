@@ -275,7 +275,7 @@ We can attach a click event handler to the new node.
   </Scene>
 </X3D>
 ```
-After the X3D scene a `<button>` click invokes a function which will use the `<textarea>` for output.
+After the X3D scene a `<button>` click invokes a function. The `<textarea>` is used for output.
 
 ```html
 <button onclick='randomizeColor()'>random colors</button>
@@ -290,7 +290,7 @@ After the X3D scene a `<button>` click invokes a function which will use the `<t
 ```
 The button click invokes this function which gets the DOM node of the new node from the document, and then assigns new values to attributes. x3dom then observes these element mutations in the background and modifies the x3d node and scene accordingly.
 
-```html
+```js
 
    function randomizeColor()
    {
@@ -305,7 +305,7 @@ The button click invokes this function which gets the DOM node of the new node f
 ```
 This function is called when the table is clicked as it is its click event handler. It is passed an event object which contains details about the click event.
 
-```html
+```js
 
    function logClick(e)
    {
