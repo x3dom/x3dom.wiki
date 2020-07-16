@@ -181,17 +181,7 @@ The x3dom prototype implementation attempts to fully support the X3D standard sp
 
 In place of the standard `<ProtoInstance name='myNode'>` followed by `<fieldValue name='field1' value='value1'>` syntax, one can simply provide the more natural syntax `<myNode field1=value1>` following the syntax for all built-in nodes. An example would be `<twocolortable legColor='1 0 0'/>`. In fact, x3dom translates the standard syntax to the concise syntax and appends the concise element in the DOM first before it processes the instance further. That means that a DOM node with the concise syntax is always availabe, either directly provided by the scene author or generated from the standard syntax. 
 
-### DOM attribute and node mutation
-
-Just like built-in nodes, instances of new Proto nodes can be modified, removed or created using DOM attribute methods and DOM node methods. This capability _only_ applies to elements using the _concise_ syntax. Continueing the example,
-```js
-table = document.querySelector('twocolortable');
-table.setAttribute('legColor', '0 0 1');
-``` 
-would change the legColor to blue.
-
-
-## Concise syntax
+### Concise syntax example
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -205,10 +195,19 @@ would change the legColor to blue.
     </ProtoDeclare>
     <!-- End of prototype -->
     <!-- The prototype is now defined. Although it contains a number of nodes, only the legColor and topColor fields are public. Instead of using the default legColor and topColor, this instance of the table has red legs and a green top: -->
+```
 
+Above is unchanged from the annotated example. The instance is then created using the concise syntax which looks exactly like the syntax of native nodes. 
+
+```xml
     <TwoColorTable DEF='animatedTable'
       legColor='1 0 0'
       topColor='0 1 0'/>
+```
+
+The remaining scene is unchanged,
+
+```xml
 
 	<TimeSensor DEF='Timer' cycleInterval='5' loop='true'/>
 	<ColorInterpolator DEF='ColorChanger' key='0 0.3333 0.6666 1' keyValue='1 0 0 0 1 0 0 0 1 1 0 0'/>
@@ -221,9 +220,18 @@ would change the legColor to blue.
 </X3D>
 ```
 
-## DOM scripting
+### DOM attribute and node mutation
 
-```xml
+Just like built-in nodes, instances of new Proto nodes can be modified, removed or created using DOM attribute methods and DOM node methods. This capability _only_ applies to elements using the _concise_ syntax. Continueing the example,
+```js
+table = document.querySelector('twocolortable');
+table.setAttribute('legColor', '0 0 1');
+``` 
+would change the legColor to blue.
+
+### Annotated example with DOM scripting
+
+```html
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
@@ -237,7 +245,9 @@ would change the legColor to blue.
     </style>
 </head>
 <body>
-
+```
+The X3D is the same as above but we need full closing tags for HTML.
+```html
 <X3D profile='Immersive' version='3.3' xmlns:xsd='http://www.w3.org/2001/XMLSchema-instance' xsd:noNamespaceSchemaLocation='http://www.web3d.org/specifications/x3d-3.3.xsd'>
   <Scene>
     <!--WorldInfo title='Prototype.x3d'-->
@@ -246,6 +256,10 @@ would change the legColor to blue.
     </ProtoDeclare>
     <!-- End of prototype -->
     <!-- The prototype is now defined. Although it contains a number of nodes, only the legColor and topColor fields are public. Instead of using the default legColor and topColor, this instance of the table has red legs and a green top: -->
+```
+We can attach a click event handler to the new node.
+
+```html
 
     <TwoColorTable onclick='logClick(event)' DEF='animatedTable'
       legColor='1 0 0'
@@ -260,13 +274,24 @@ would change the legColor to blue.
     <!-- Use the Examine viewer -->
   </Scene>
 </X3D>
+```
+After the X3D scene a `<button>` click invokes a function which will use the `<textarea>` for output.
+
+```html
 <button onclick='randomizeColor()'>random colors</button>
 <div >
 <textarea style="height: 100%; width: 100%;" id='logArea'></textarea>
 </div>
 </body>
+```
 
+```html
 <script type="text/javascript">
+```
+The button click invokes this function which gets the DOM node of the new node from the document, and then assigns new values to attributes. x3dom then observes these element mutations in the background and modifies the x3d node and scene accordingly.
+
+```html
+
    function randomizeColor()
    {
 		var table = document.querySelector('TwoColorTable');
@@ -277,8 +302,13 @@ would change the legColor to blue.
    {
         return [Math.random(),Math.random(),Math.random()].join();
    }
+```
+This function is called when the table is clicked as it is its click event handler. It is passed an event object which contains details about the click event.
+
+```html
+
    function logClick(e)
-   {    
+   {
         var l = document.querySelector('#logArea');
    	    for ( var k in e )
    	    {
