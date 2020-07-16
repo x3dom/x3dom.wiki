@@ -34,7 +34,7 @@ The x3dom prototype implementation attempts to fully support the X3D standard sp
 
 ### Concise ProtoInstance syntax
 
-In place for the standard `<ProtoInstance name='myNode'>` followed by `<fieldValue name='field1' value='value1'>` syntax, one can simply provide the more natural syntax `<myNode field1=value1>` following the syntax for all built-in nodes. An example would be `<twocolortable legColor='1 0 0'/>`. In fact, x3dom translates the standard syntax to the concise syntax and appends the concise element in the DOM first before it processes the instance further. That means that a DOM node with the concise syntax is always availabe, either directly provided by the scene author or generated from the standard syntax. 
+In place of the standard `<ProtoInstance name='myNode'>` followed by `<fieldValue name='field1' value='value1'>` syntax, one can simply provide the more natural syntax `<myNode field1=value1>` following the syntax for all built-in nodes. An example would be `<twocolortable legColor='1 0 0'/>`. In fact, x3dom translates the standard syntax to the concise syntax and appends the concise element in the DOM first before it processes the instance further. That means that a DOM node with the concise syntax is always availabe, either directly provided by the scene author or generated from the standard syntax. 
 
 ### DOM attribute and node mutation
 
