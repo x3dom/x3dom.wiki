@@ -2,6 +2,20 @@
 
 X3D Prototypes allow defining and using your own fully functional custom nodes. x3dom has experimental support for X3D Prototypes and adds x3dom custom capabilities.
 
+Table of Contents
+=================
+
+- [Introduction](#introduction)
+- [X3D documentation](#x3d-documentation)
+- [Annotated Example](#annotated-example)
+- [DEF/USE vs. Prototypes](#def-use-vs-prototypes)
+- [X3DOM specific capabilities](#x3dom-specific-capabilities)
+  * [Concise ProtoInstance syntax](#concise-protoinstance-syntax)
+  * [Concise syntax example](#concise-syntax-example)
+  * [DOM attribute and node mutation](#dom-attribute-and-node-mutation)
+  * [Annotated example with DOM scripting](#annotated-example-with-dom-scripting)
+- [Implementation notes](#implementation-notes)
+
 ## Introduction
 
 An advanced feature of X3D is the possibility to define new nodes as a scene author, without coding. Once defined, the new node can be used in a scene just like a regular X3D node. An example would be a new `<teapot>` node which could be used just like a `<box>` node.
@@ -171,7 +185,11 @@ This is fairly basic example. It only uses the first node of a ProtoBody. It is 
 
 ## DEF/USE vs. Prototypes
 
-Prototypes enable multiple reuse of nodes defined in a `<ProtoDeclare>` statement. Similarly, the `DEF/USE` pattern also allows multiple reuse of nodes. In fact, sometimes a `<ProtoDeclare/> <ProtoInstance/>` sequence can be recast as a `DEF/USE` sequence. If that is possible, `DEF/USE` is less resource costly and may be preferred as a more concise solution. But often this is not possible. Prototypes can be parametrized, eg. can generate different outcomes based on input fields which is not possible by simple `DEF/USE`. However, it is possible that a scene only uses one or a few different parameter values for its ProtoInstances which makes `DEF/USE` a potentially interesting alternative. Prototypes can also contain internal event routing and logic which is not possible with `DEF/USE`.
+Prototypes enable multiple reuse of nodes defined in a `<ProtoDeclare>` statement. Similarly, the `DEF/USE` mechanism also allows multiple reuse of nodes. In fact, sometimes a `<ProtoDeclare/> <ProtoInstance/>` sequence can be recast as a `DEF/USE` sequence. If that is possible, `DEF/USE` is less resource costly and may be preferred as a more concise solution. But often this is not possible. Prototypes can be parametrized, eg. can generate different outcomes based on input fields which is not possible by simple `DEF/USE`. However, it is possible that a scene only uses one or a few different parameter values for its ProtoInstances which makes `DEF/USE` a potentially interesting alternative. Prototypes can also contain internal event routing and logic which is not possible with `DEF/USE`.
+
+The DEF/USE mechanism means that a single node is *referenced* multiple times throughout the scene. This is very efficient. The X3D browser needs to maintain only one node. Changing anything inside this node will be reflected in all places where this node was used. For example, changing a `<Material>` `diffuseColor` field value in a DEF node, will recolor all shapes where that `<Material>` node is USEd.
+
+In contrast, each instance of a prototype is its own independent copy. Changing something in one `<ProtoInstance>` is independent from other instances.
 
 ## X3DOM specific capabilities
 
