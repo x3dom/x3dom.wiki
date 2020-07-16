@@ -8,7 +8,7 @@ Table of Contents
 - [Introduction](#introduction)
 - [X3D documentation](#x3d-documentation)
 - [Annotated Example](#annotated-example)
-- [DEF/USE vs. Prototypes](#def-use-vs-prototypes)
+- [DEF/USE vs. Prototypes](#defuse-vs-prototypes)
 - [X3DOM specific capabilities](#x3dom-specific-capabilities)
   * [Concise ProtoInstance syntax](#concise-protoinstance-syntax)
   * [Concise syntax example](#concise-syntax-example)
