@@ -156,7 +156,7 @@ The new node is defined and can now be instanced with the ProtoInstance element.
     <ProtoInstance DEF='animatedTable' name='TwoColorTable'>
 ```
 
-The child fieldValue elements are the (verbose) way to provide values for new node's fields.
+The child fieldValue elements are the (verbose) way to provide values for the fields of the new node.
 
 ```xml
 
