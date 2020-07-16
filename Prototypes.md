@@ -48,7 +48,7 @@ The example is augmented from https://www.web3d.org/x3d/content/examples/Basic/X
     <WorldInfo title='Prototype.x3d'/>
 ```
 
-The Prototype declaration begins. The name identifies the new node, both here and for ProtoInstance tags.
+Before we can use our new node, we need to define it with a new prototype declaration using the `<ProtoDeclare>` element. The `name` attribute identifies the new node, both here and for ProtoInstance tags.
 
 ```xml
     <ProtoDeclare name='TwoColorTable'>
