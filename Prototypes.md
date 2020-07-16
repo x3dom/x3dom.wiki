@@ -68,7 +68,7 @@ Before we can use our new node, we need to define it with a new prototype declar
     <ProtoDeclare name='TwoColorTable'>
 ```
 
-The ProtoInterface element defines the fields of the new node. `legColor` and `topColor` will be available for ROUTES and are of type SFColor. Input fields should be assigned a default value, with the value attribute.
+The ProtoInterface element defines the fields of the new node. `legColor` and `topColor` will be available for ROUTEs and are of type SFColor. Input fields should be assigned a default value, with the value attribute.
 
 ```xml
 
