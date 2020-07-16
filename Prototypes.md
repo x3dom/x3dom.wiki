@@ -358,4 +358,4 @@ https://github.com/andreasplesch/x3dom/blob/gh-pages/src/NodeNameSpace.js
 
 https://github.com/andreasplesch/x3dom/blob/gh-pages/src/nodes/Core/X3DNode.js
 
-- .addChild: inserts switch node for helper nodes of protoinstances.
+- .addChild(): inserts internal switch node to hide helper nodes of protoinstances.
