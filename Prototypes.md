@@ -348,7 +348,7 @@ https://github.com/andreasplesch/x3dom/blob/gh-pages/src/NodeNameSpaceProtos.js
 
 https://github.com/andreasplesch/x3dom/blob/gh-pages/src/util/protos/ProtoDeclaration.js
 
-- generalized node registration
+- generalized node registration, node initialization, node setup, and event handling.
 
 In addition, there are smaller changes in
 
