@@ -321,3 +321,23 @@ This function is called when the table is clicked as it is its click event handl
 ```
 
 ## Implementation notes
+
+The implementation of Prototype functionality is mainly provided in two files:
+
+https://github.com/andreasplesch/x3dom/blob/gh-pages/src/NodeNameSpaceProtos.js
+
+- processes proto* tags, loads extern urls
+
+https://github.com/andreasplesch/x3dom/blob/gh-pages/src/util/protos/ProtoDeclaration.js
+
+- generalized node registration
+
+In addition, there are smaller changes in
+
+https://github.com/andreasplesch/x3dom/blob/gh-pages/src/NodeNameSpace.js
+
+- in .setupTree(): parse proto* elements, store broken routes as not yet available for later setup
+
+https://github.com/andreasplesch/x3dom/blob/gh-pages/src/nodes/Core/X3DNode.js
+
+- .addChild: inserts switch node for helper nodes
