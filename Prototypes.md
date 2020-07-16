@@ -71,7 +71,7 @@ The ProtoBody element is the meat of the prototype and defines its function in t
       <ProtoBody>
 ```
 
-The first node in the ProtoBody is special. It determines the type of the new node, here `<Transform>`, a `<X3DChildNode>`. The new node can be inserted into a scene graph whereever its type node, the first node, could be inserted. Here, the new node can be inserted as a child of grouping nodes.
+The first node in the ProtoBody is special. It determines the type of the new node, here `<Transform>`, a `<X3DChildNode>`. The new node can be inserted into a scene graph whereever its type node, the first node, could be inserted. The new node in this example could be be inserted as a child in grouping nodes.
 
 ```xml
 
