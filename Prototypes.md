@@ -26,7 +26,7 @@ https://www.web3d.org/documents/specifications/19775-1/V3.3/Part01/components/co
 
 ## DEF/USE vs. Prototypes
 
-Prototypes enable multiple reuse of nodes defined in `<ProtoDeclare>` statement. Similarly, the `DEF/USE` pattern also allows multiple reuse of nodes. In fact, sometimes a `<ProtoDeclare/> <ProtoInstance/>` sequence can be recast as a `DEF/USE` sequence. If that is possible, `DEF/USE` is less resource costly and may be preferred as a more concise solution. But often this is not possible. Prototypes can be parametrized, eg. can generate different outcomes based on input fields which is not possible by simple `DEF/USE`. However, it is possible that a scene only uses one or a few different parameter values for its ProtoInstances which makes `DEF/USE` potentially interesting. Prototypes can also contain internal event routing and logic which is also not possible with `DEF/USE`.
+Prototypes enable multiple reuse of nodes defined in a `<ProtoDeclare>` statement. Similarly, the `DEF/USE` pattern also allows multiple reuse of nodes. In fact, sometimes a `<ProtoDeclare/> <ProtoInstance/>` sequence can be recast as a `DEF/USE` sequence. If that is possible, `DEF/USE` is less resource costly and may be preferred as a more concise solution. But often this is not possible. Prototypes can be parametrized, eg. can generate different outcomes based on input fields which is not possible by simple `DEF/USE`. However, it is possible that a scene only uses one or a few different parameter values for its ProtoInstances which makes `DEF/USE` a potentially interesting alternative. Prototypes can also contain internal event routing and logic which is not possible with `DEF/USE`.
 
 ## X3DOM specific capabilities
 
