@@ -32,3 +32,11 @@ https://doc.x3dom.org/author/runtime.html
 ### runtime.fitAll()
 
 https://github.com/x3dom/x3dom/issues/632
+
+### runtime.onAnimationStarted()
+
+called every time an automatic view animation is triggered, eg. for recentering, or changing viewpoints
+
+### runtime.onAnimationFinished()
+
+called every time an automatic view animation ends, eg. after recentering, or changing viewpoints
