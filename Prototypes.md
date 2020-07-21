@@ -77,7 +77,7 @@ It would be straightforward to connect more or all `<Material>` fields to make t
 
 In x3dom, it is possible to be more concise (see below) and use the new node this way:
 ```html
-    <Shape >
+    <Shape>
       <DiffuseApp diffuseColor='1 0 0'></DiffuseApp>
       <Cone></Cone>
     </Shape>
