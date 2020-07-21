@@ -355,13 +355,13 @@ Here is the live version of the example: https://andreasplesch.github.io/x3dom/t
 
 The x3dom implementation works by looking for the proto* tags in child elements of scene elements setting up the tree of scene graph or subgraph, eg. during parsing.
 
-For `<ProtoDeclare>` elements, a new ProtoDeclaration object is constructed from the fields defined in the `<ProtoInterface>` element, and from the `<ProtoBody>` element. The `<ProtoBody>` DOM elements gets augmented by an objects which represents the `<IS>` connections as routes after taking care of a few requirements. The new ProtoDeclaration has then ability to register the new node type to the x3dom registry of known X3D nodes. It is added to an array of available protos for the current name scope.
+For `<ProtoDeclare>` elements, a new ProtoDeclaration object is constructed from the fields defined in the `<ProtoInterface>` element, and from the `<ProtoBody>` element. The `<ProtoBody>` DOM elements gets augmented by an object which represents the `<IS>` connections as routes after taking care of a few requirements. The new ProtoDeclaration object has then the ability to register the new node type to the x3dom registry of known X3D nodes. It is added to an array of available protos for the current name scope.
 
 For `<ExternProtoDeclare>` elements, a provisional ProtoDeclaration is added to the array of available protos. The external file will be loaded only when an instance of the proto requires it.
 
-For `<ProtoInstance>` elements, there is a check for a corresponding ProtoDeclaration and the element is converted to the concise syntax in the form of DOM node which then appended after the `<ProtoInstance>` element. The regular parsing during scene graph setup then picks up the appended element and treats it like any other registered node.
+For `<ProtoInstance>` elements, there is a check for a corresponding ProtoDeclaration and the element is converted to the concise syntax in the form of a DOM node which then appended after the `<ProtoInstance>` element. The regular parsing during scene graph setup then picks up the appended element and treats it like any other registered node.
 
-If the ProtoDeclaration is provisional from an `<ExternProtoDeclare>`, the external file is fetched and loaded, and the ProtoDeclaration converted to full declaration. Since the loading occurs asynchronously, out of sequence with the overall processing, it is necessary to make sure that instances are added in the correct sequence, and to explicitly trigger parsing since the regular parsing likely has concluded. For the same reason, it is necessary to explicitly establish scene routes in which the now available instances are involved.
+If the corresponding ProtoDeclaration is marked provisional from an `<ExternProtoDeclare>`, the external file is fetched and loaded, and the ProtoDeclaration converted to a full declaration. Since the loading occurs asynchronously, out of sequence with the overall processing, it is necessary to make sure that then instances are added in the correct sequence, and to explicitly trigger parsing since the regular tree parsing likely has concluded. For the same reason, it is necessary to explicitly establish scene routes in which the now available instances participate.
 
 ### Generalized node functionality
 
@@ -387,4 +387,4 @@ https://github.com/andreasplesch/x3dom/blob/gh-pages/src/NodeNameSpace.js
 
 https://github.com/andreasplesch/x3dom/blob/gh-pages/src/nodes/Core/X3DNode.js
 
-- .addChild(): inserts internal switch node to hide helper nodes of protoinstances.
+- .addChild(): inserts both the type node and an internal switch node which includes hidden helper nodes of protoinstances.
