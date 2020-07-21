@@ -64,7 +64,7 @@ As a minimal example, let's create a new node named `<DiffuseApp>` which can rep
     <!-- End of prototype -->
     <!-- The prototype is now defined. -->
 
-    <Shape >
+    <Shape>
       <!-- The prototype is used here. -->
       <ProtoInstance name='DiffuseApp'>
         <fieldValue name='diffuseColor' value='1 0 0'></fieldValue>
