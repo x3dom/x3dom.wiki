@@ -21,7 +21,7 @@ Table of Contents
 
 ## Introduction
 
-An advanced feature of X3D is the possibility to define new nodes as a scene author, without coding. Once defined, the new node can be used in a scene just like a regular X3D node. An example would be a new `<teapot>` node which could be used just like a `<box>` node.
+An advanced feature of X3D is the ability to define new nodes as a scene author, without coding. Once defined, the new node can be used in a scene just like a regular X3D node. An example would be a new `<teapot>` node which could be used just like a `<box>` node.
 
 The new node is based on a combination of existing nodes, and a definition of what kind of fields it accepts. For example, a `<teapot>` node would be based on a `<IndexedFaceSet>` node and could sport a _solid_ field which controls display of the inside of the teapot.
 
