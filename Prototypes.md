@@ -7,7 +7,8 @@ Table of Contents
 
 - [Introduction](#introduction)
 - [X3D documentation](#x3d-documentation)
-- [Annotated Example](#annotated-example)
+- [Minimal example](#minimal-example)
+- [Annotated example](#annotated-example)
 - [DEF/USE vs. Prototypes](#defuse-vs-prototypes)
 - [X3DOM specific capabilities](#x3dom-specific-capabilities)
   * [Concise ProtoInstance syntax](#concise-protoinstance-syntax)
@@ -41,7 +42,48 @@ https://www.web3d.org/documents/specifications/19775-1/V3.3/Part01/concepts.html
 
 https://www.web3d.org/documents/specifications/19775-1/V3.3/Part01/components/core.html#PROTOStatement
 
-## Annotated Example
+## Minimal example
+
+As a minimal example, let's create a new node named `<DiffuseApp>` which can replace a regular `<Appearance>` node in a more convenient but restricted way:
+
+```html
+    <ProtoDeclare name='DiffuseApp'>
+      <ProtoInterface>
+        <field accessType='inputOutput' name='diffuseColor' type='SFColor' value='.8 .4 .7'></field>
+      </ProtoInterface>
+      <ProtoBody>
+        <Appearance>
+            <Material>
+                <IS>
+                    <connect nodeField='diffuseColor' protoField='diffuseColor'></connect>
+                </IS>
+            </Material>
+        </Appearance>
+      </ProtoBody>
+    </ProtoDeclare>
+    <!-- End of prototype -->
+    <!-- The prototype is now defined. -->
+
+    <Shape >
+      <!-- The prototype is used here. -->
+      <ProtoInstance name='DiffuseApp'>
+        <fieldValue name='diffuseColor' value='1 0 0'></fieldValue>
+      </ProtoInstance>
+      <Cone></Cone>
+    </Shape>
+```
+
+It would be straightforward to connect more or all `<Material>` fields to make the proto more useful.
+
+In x3dom, it is possible to be more concise (see below) and use the new node this way:
+```html
+    <Shape >
+      <DiffuseApp diffuseColor='1 0 0'></DiffuseApp>
+      <Cone></Cone>
+    </Shape>
+```
+
+## Annotated example
 
 The example is augmented from https://www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/PrototypeIndex.html
 
