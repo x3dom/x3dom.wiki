@@ -1,4 +1,4 @@
-# Prototypes (not yet available)
+# Prototypes
 
 X3D Prototypes allow defining and using your own fully functional custom nodes. x3dom has experimental support for X3D Prototypes and adds x3dom custom capabilities.
 
