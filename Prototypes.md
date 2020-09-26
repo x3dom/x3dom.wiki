@@ -26,7 +26,7 @@ An advanced feature of X3D is the ability to define new nodes as a scene author,
 
 The new node is based on a combination of existing nodes, and a definition of what kind of fields it accepts. For example, a `<teapot>` node would be based on a `<IndexedFaceSet>` node and could sport a _solid_ field which controls display of the inside of the teapot.
 
-Two main element tags are provided - to first define a new node, and then use the node in the scene. The `<ProtoDeclare>` tag provides the definition by employing a child `<ProtoInterface>` tag for what fields it accepts, and a child `<ProtoBody>` tag for how exising X3D nodes are combined. Then a `<ProtoInstance>` tag will insert the new node identified by a name at the desired location in the scene graph. All these tags make up what is referred to as X3D Prototypes or sometimes just as protos.
+Two main element tags are provided - to first define a new node, and then use the node in the scene. The `<ProtoDeclare>` tag provides the definition by employing a child `<ProtoInterface>` tag for what fields it accepts, and a child `<ProtoBody>` tag for how exising X3D nodes are combined. Then a `<ProtoInstance>` tag will insert the new node identified by a name at the desired location in the scene graph. All of these tags make up what is referred to as X3D Prototypes or sometimes just as protos.
 
 ## X3D documentation
 
