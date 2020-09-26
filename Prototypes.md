@@ -413,20 +413,20 @@ During registration of the new node, its name, its type and its fields are defin
 
 The implementation of Prototype functionality is mainly provided in two files:
 
-https://github.com/andreasplesch/x3dom/blob/gh-pages/src/NodeNameSpaceProtos.js
+https://github.com/x3dom/x3dom/blob/master/src/NodeNameSpaceProtos.js
 
 - processes proto* elements, loads extern urls
 
-https://github.com/andreasplesch/x3dom/blob/gh-pages/src/util/protos/ProtoDeclaration.js
+https://github.com/x3dom/x3dom/blob/master/src/util/protos/ProtoDeclaration.js
 
 - generalized node registration, node initialization, node setup, and event handling.
 
 In addition, there are smaller changes in
 
-https://github.com/andreasplesch/x3dom/blob/gh-pages/src/NodeNameSpace.js
+https://github.com/x3dom/x3dom/blob/master/src/NodeNameSpace.js
 
 - in .setupTree(): parse proto* tags, store broken routes as not yet available for later setup
 
-https://github.com/andreasplesch/x3dom/blob/gh-pages/src/nodes/Core/X3DNode.js
+https://github.com/x3dom/x3dom/blob/master/src/nodes/Core/X3DNode.js
 
-- .addChild(): inserts both the type node and an internal switch node which includes hidden helper nodes of protoinstances.
+- in .addChild(): inserts both the type node and an internal switch node which includes hidden helper nodes of proto instances.
