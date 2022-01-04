@@ -2,6 +2,10 @@
 
 This page documents new functionality and attempts to incrementally fill in gaps in documentation. Please feel free to expand. 
 
+## Buffer interpolators
+
+x3dom extends the standard interpolators with an option to use a binary data file, the buffer. This extension is based on how gltf uses binary data, and in fact the gltf inline function takes advantage of this extension. A few addtional fields for the interpolator nodes facilitate. See [[Buffer interpolators]] for details.
+
 ## Prototypes
 
 X3D Prototypes allow defining and using your own fully functional custom nodes. x3dom has experimental support for X3D Prototypes and adds x3dom custom capabilities. See the [[Prototypes]] page for details.
