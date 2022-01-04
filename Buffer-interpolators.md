@@ -6,7 +6,7 @@ x3dom extends the standard interpolators with an option to use a binary data fil
 
 ## Summary
 
-The buffer field defines the url to the binary data file. Accessor fields nodes define key and keyValue pointers into the buffer and an additional offset for a view into the buffer. They also define size and data type for key and keyValue.
+The buffer field defines the url to the binary data file. Accessor field nodes define key and keyValue pointers into the buffer and an additional offset for a view into the buffer. They also define size and data type for key and keyValue.
 
 Here a glTF explanation of the terms: https://github.com/KhronosGroup/glTF-Tutorials/blob/master/gltfTutorial/gltfTutorial_005_BuffersBufferViewsAccessors.md
 
