@@ -30,18 +30,18 @@ The related buffer view. Id of a BufferView.
 #### SFInt32 byteOffset 0
 The buffer byteOffset. The offset from the beginning of the referenced view in bytes.
 
-#### SFInt32 byteStride 0
-The buffer byteStride. not used.
-
-#### SFInt32 components 0
-The buffer components. not used. 
-
 #### SFInt32 componentType 5126
 The buffer component type. The type of numerical representation as GL enum.
 
 #### SFInt32 count 0
 The buffer element count. The count times the number of bytes defined by the component type is used to determine the size of the data in the buffer.
  
+#### SFInt32 byteStride 0
+The buffer byteStride. not used.
+
+#### SFInt32 components 0
+The buffer components. not used. 
+
 
 
 
