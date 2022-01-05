@@ -31,7 +31,19 @@ A list of BufferAccessor nodes. One of bufferType "SAMPLER_INPUT" is intended fo
     The buffer byteOffset. The offset from the beginning of the referenced view in bytes.
 
     #### SFInt32 componentType 5126
-    The buffer component type. The type of numerical representation as GL enum.
+    The buffer component type. The type of numerical representation as GL enum. Allowed values:
+
+        5120 BYTE
+
+        5121 UNSIGNED_BYTE
+
+        5122 SHORT
+
+        5123 UNSIGNED_SHORT
+
+        5125 UNSIGNED_INT
+
+        5126 FLOAT
 
     #### SFBool normalized false
     Attribute normalization. If true, integer values will be normalized to [0,1] or [-1,1] based on their representation range. 
