@@ -61,6 +61,7 @@ A list of BufferAccessor nodes. One of bufferType "SAMPLER_INPUT" is intended fo
 A list of BufferView nodes. Each nodes defines a byte offsets into the binary buffer.
 
 - #### SFNode BufferView
+The node has these fields:
 
     #### SFInt32 target 34962
     The hint representing the intended GPU buffer type as GL enum to use with this buffer view.
