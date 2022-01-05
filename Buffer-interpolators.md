@@ -18,7 +18,7 @@ The url to the binary file, that contains the binary buffer data. [ could be MFS
 ### MFNode accessors []
 A list of BufferAccessor nodes. One of bufferType "SAMPLER_INPUT" is intended for the key, and one of bufferType "SAMPLER_OUTPUT" for the keyValue. Both nodes are required. Other bufferTypes are ignored. 
 
-- ### SFNode BufferAccessor
+    ### SFNode BufferAccessor
     The node has these fields:
 
     #### SFString bufferType ""
