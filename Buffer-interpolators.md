@@ -25,7 +25,7 @@ A list of BufferAccessor nodes. One of bufferType "SAMPLER_INPUT" is intended fo
     Specifies if the accessor’s elements are scalars, vectors, or matrices, or sampler input or output. Use "SAMPLER_INPUT" for key, and "SAMPLER_OUTPUT" for keyValue. Other values may be used for binary buffer storage of geometry or other nodes. Due to glTF standards, SAMPLER_INPUT values (keys) will be divided by the value of the *duration* field of the interpolator (see below). 
 
     #### SFInt32 view 0
-    The related buffer view. Id of a BufferView.
+    The related buffer view. Index into the related array of BufferViews.
 
     #### SFInt32 byteOffset 0
     The buffer byteOffset. The offset from the beginning of the referenced view in bytes.
