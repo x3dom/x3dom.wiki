@@ -18,33 +18,31 @@ The url to the binary file, that contains the binary buffer data. [ could be MFS
 ### MFNode accessors []
 A list of BufferAccessor nodes. One of bufferType "SAMPLER_INPUT" is intended for the key, and one of bufferType "SAMPLER_OUTPUT" for the keyValue. Both nodes are required. Other bufferTypes are ignored. 
 
-### SFNode BufferAccessor
-The node has these fields:
+- ### SFNode BufferAccessor
+    The node has these fields:
 
-#### SFString bufferType ""
-Specifies if the accessor’s elements are scalars, vectors, or matrices, or sampler input or output. Use "SAMPLER_INPUT" for key, and "SAMPLER_OUTPUT" for keyValue. Other values may be used for binary buffer storage of geometry or other nodes. Due to glTF standards, SAMPLER_INPUT values (keys) will be divided by the value of the *duration* field of the interpolator (see below). 
+    #### SFString bufferType ""
+    Specifies if the accessor’s elements are scalars, vectors, or matrices, or sampler input or output. Use "SAMPLER_INPUT" for key, and "SAMPLER_OUTPUT" for keyValue. Other values may be used for binary buffer storage of geometry or other nodes. Due to glTF standards, SAMPLER_INPUT values (keys) will be divided by the value of the *duration* field of the interpolator (see below). 
 
-#### SFInt32 view 0
-The related buffer view. Id of a BufferView.
+    #### SFInt32 view 0
+    The related buffer view. Id of a BufferView.
 
-#### SFInt32 byteOffset 0
-The buffer byteOffset. The offset from the beginning of the referenced view in bytes.
+    #### SFInt32 byteOffset 0
+    The buffer byteOffset. The offset from the beginning of the referenced view in bytes.
 
-#### SFInt32 componentType 5126
-The buffer component type. The type of numerical representation as GL enum.
+    #### SFInt32 componentType 5126
+    The buffer component type. The type of numerical representation as GL enum.
 
-#### SFBool normalized false
-Attribute normalization. If true, integer values will be normalized to [0,1] or [-1,1] based on their representation range. 
+    #### SFBool normalized false
+    Attribute normalization. If true, integer values will be normalized to [0,1] or [-1,1] based on their representation range. 
 
-#### SFInt32 count 0
-The buffer element count. The count times the number of bytes defined by the component type is used to determine the size of the data in the buffer.
+    #### SFInt32 count 0
+    The buffer element count. The count times the number of bytes defined by the component type is used to determine the size of the data in the buffer.
  
-#### SFInt32 byteStride 0
-The buffer byteStride. not used.
+    #### SFInt32 byteStride 0
+    The buffer byteStride. not used.
 
-#### SFInt32 components 0
-The buffer components. not used. 
-
-
+    #### SFInt32 components 0
+    The buffer components. not used. 
 
 
