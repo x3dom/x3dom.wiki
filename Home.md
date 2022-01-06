@@ -44,13 +44,6 @@ Note: This section will be part of the official docs in the future:
 * [[Overview]]
 * [[Getting started]]
 * [[Testing your changes]]
-* [[Automatic PR builds]]
 * [[Contributing your changes]]
 * [[Useful resources]]
-
-## [[Continuous Integration]]
-
-* [Introduction](Continuous-Integration#introduction)
-* [Workflow](Continuous-Integration#workflow)
-* [Future](Continuous-Integration#future)
 
