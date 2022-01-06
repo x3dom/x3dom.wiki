@@ -25,7 +25,7 @@ A list of BufferAccessor nodes. One of bufferType "SAMPLER_INPUT" is intended fo
     Specifies if the accessor’s elements are scalars, vectors, or matrices, or sampler input or output. Use "SAMPLER_INPUT" for key, and "SAMPLER_OUTPUT" for keyValue. Other values may be used for binary buffer storage of geometry or other nodes. Due to glTF standards, SAMPLER_INPUT values (keys) will be divided by the value of the *duration* field of the interpolator (see below). 
 
     #### SFInt32 view 0
-    The related buffer view. Index into the related array of BufferViews.
+    The related buffer view. Index into the related array of bufferViews.
 
     #### SFInt32 byteOffset 0
     The buffer byteOffset. The offset from the beginning of the referenced view in bytes.
@@ -49,13 +49,14 @@ A list of BufferAccessor nodes. One of bufferType "SAMPLER_INPUT" is intended fo
     Attribute normalization. If true, integer values will be normalized to [0,1] or [-1,1] based on their representation range. 
 
     #### SFInt32 count 0
-    The buffer element count. The count times the number of bytes defined by the component type is used to determine the size of the data in the buffer.
+    The buffer element count. The count times the number of bytes defined by the components field is used to determine the size of the data in the buffer.
+
+    #### SFInt32 components 0
+    The buffer components. The number of bytes per value.
  
     #### SFInt32 byteStride 0
     The buffer byteStride. not used.
 
-    #### SFInt32 components 0
-    The buffer components. not used.
 
 ### MFNode views []
 A list of BufferView nodes. Each nodes defines a byte offsets into the binary buffer.
@@ -73,5 +74,8 @@ A list of BufferView nodes. Each nodes defines a byte offsets into the binary bu
     #### SFInt32 byteOffset 0
     The offset into the buffer in bytes.
 
+    #### SFInt32 byteStride 0
+    The stride, in bytes, between vertex attributes. Not used for interpolator. Always assumes tightly packed.
 
- 
+    #### SFInt32 byteLength 0
+    The length of the bufferView in bytes. Not used.
