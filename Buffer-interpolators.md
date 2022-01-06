@@ -34,7 +34,7 @@ A list of BufferAccessor nodes. One of bufferType "SAMPLER_INPUT" is intended fo
     The buffer byteOffset. The offset from the beginning of the referenced view in bytes.
 
     #### SFInt32 componentType 5126
-    The buffer component type. The type of numerical representation as GL enum. Allowed values:
+    The buffer component type. The type of numerical representation of elements as GL enum. Allowed values:
 
         5120 BYTE
 
@@ -55,7 +55,7 @@ A list of BufferAccessor nodes. One of bufferType "SAMPLER_INPUT" is intended fo
     The buffer element count. The count times the number of bytes defined by the components field is used to determine the size of the data in the buffer.
 
     #### SFInt32 components 0
-    The buffer components. The number of elements per value.
+    The buffer components. The number of elements per value. 1 for scalar, 3 for 3d vectors, for example.
  
     #### SFInt32 byteStride 0
     The buffer byteStride. not used.
