@@ -52,7 +52,7 @@ A list of BufferAccessor nodes. One of bufferType "SAMPLER_INPUT" is intended fo
     Attribute normalization. If true, integer values will be normalized to [0,1] or [-1,1] based on their representation range. 
 
     #### SFInt32 count 0
-    The buffer element count. The count times the number of bytes defined by the components field is used to determine the size of the data in the buffer.
+    The buffer element count. The count times the number of elements defined by the components field is used to determine the size of the data in the buffer.
 
     #### SFInt32 components 0
     The buffer components. The number of elements per value. 1 for scalar, 3 for 3d vectors, for example.
