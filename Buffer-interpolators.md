@@ -17,11 +17,11 @@ The written file is the buffer file. Then a BufferView node is created for each 
 
 ## New fields
 
-### SFFloat duration 1
-Specifies the duration of the complete sequence. In glTF key values are time stamps whereas in x3d key values are typically fractions between 0 and 1. The duration value is used to normalize input key data by division.
-
 ### SFString buffer ""
 The url to the binary file, that contains the binary buffer data. [ could be MFString to be consistent with Urls in x3d which have fallback options ]. Binary data are expected in little endian byte order.
+
+### SFFloat duration 1
+Specifies the duration of the complete sequence. In glTF key values are time stamps whereas in x3d key values are typically fractions between 0 and 1. The duration value is used to normalize input key data by division.
 
 ### MFNode accessors []
 A list of BufferAccessor nodes. One of bufferType "SAMPLER_INPUT" is intended for the key, and one of bufferType "SAMPLER_OUTPUT" for the keyValue. Both nodes are required. Other bufferTypes are ignored. 
