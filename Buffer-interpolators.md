@@ -13,7 +13,7 @@ Here a glTF explanation of the terms: https://www.khronos.org/registry/glTF/spec
 ## New fields
 
 ### SFString buffer ""
-The url to the binary file, that contains the binary buffer data. [ could be MFString to be consistent with Urls in x3d which have fallback options ].
+The url to the binary file, that contains the binary buffer data. [ could be MFString to be consistent with Urls in x3d which have fallback options ]. Binary data are expected in little endian byte order.
 
 ### MFNode accessors []
 A list of BufferAccessor nodes. One of bufferType "SAMPLER_INPUT" is intended for the key, and one of bufferType "SAMPLER_OUTPUT" for the keyValue. Both nodes are required. Other bufferTypes are ignored. 
