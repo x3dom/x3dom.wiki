@@ -12,6 +12,9 @@ Here a glTF explanation of the terms: https://www.khronos.org/registry/glTF/spec
 
 ## New fields
 
+### SFFloat duration 1
+Specifies the duration of the complete sequence. In glTF key values are time stamps whereas in x3d key values are typically fractions between 0 and 1. The duration value is used to normalize input key data by division.
+
 ### SFString buffer ""
 The url to the binary file, that contains the binary buffer data. [ could be MFString to be consistent with Urls in x3d which have fallback options ]. Binary data are expected in little endian byte order.
 
@@ -22,7 +25,7 @@ A list of BufferAccessor nodes. One of bufferType "SAMPLER_INPUT" is intended fo
     The node has these fields:
 
     #### SFString bufferType ""
-    Specifies if the accessor’s elements are scalars, vectors, or matrices, or sampler input or output. Use "SAMPLER_INPUT" for key, and "SAMPLER_OUTPUT" for keyValue. Other values may be used for binary buffer storage of geometry or other nodes. Due to glTF standards, SAMPLER_INPUT values (keys) will be divided by the value of the *duration* field of the interpolator (see below). 
+    Specifies if the accessor’s elements are scalars, vectors, or matrices, or sampler input or output. Use "SAMPLER_INPUT" for key, and "SAMPLER_OUTPUT" for keyValue. Other values may be used for binary buffer storage of geometry or other nodes. Due to glTF standards, SAMPLER_INPUT values (keys) will be divided by the value of the *duration* field of the interpolator (see above). 
 
     #### SFInt32 view 0
     The related buffer view. Index into the related array of bufferViews.
