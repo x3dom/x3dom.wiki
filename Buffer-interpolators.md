@@ -60,11 +60,10 @@ A list of BufferAccessor nodes. One of bufferType "SAMPLER_INPUT" is intended fo
     #### SFInt32 byteStride 0
     The buffer byteStride. not used.
 
-
 ### MFNode views []
 A list of BufferView nodes. Each nodes defines a byte offsets into the binary buffer.
 
-- ### SFNode BufferView
+- #### SFNode BufferView
     The node has these fields:
 
     #### SFInt32 target 34962
