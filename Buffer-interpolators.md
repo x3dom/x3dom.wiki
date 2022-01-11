@@ -10,10 +10,21 @@ The buffer field defines the url to the binary data file. Accessor field nodes d
 
 Here a glTF explanation of the terms: https://www.khronos.org/registry/glTF/specs/2.0/glTF-2.0.html#binary-data-storage
 
+## Example
+
+```html
+<coordinateinterpolator id="ci1" DEF='smdimport_1-GEOMETRY-COORD-INTERP' buffer="interpolatorBuffer.bin" duration="1">
+    <bufferaccessor buffertype="SAMPLER_INPUT" view="0" byteoffset="0" count="25" components="1" componenttype="5126"></bufferaccessor>
+    <bufferaccessor buffertype="SAMPLER_OUTPUT" view="1" byteoffset="0" count="118800" components="3" componenttype="5126"></bufferaccessor>
+    <bufferview byteoffset="1425700"></bufferview>
+    <bufferview byteoffset="1425800"></bufferview>
+</coordinateinterpolator>
+```
+
 ## Converting from regular to buffer Interpolator data
 
 Using a binary buffer for data storage has the advantage of loading large data sets quickly and smaller downloads. A single buffer file can contain data of all interpolator data sets. A conversion utility would take a xml scene, extract all interpolator nodes, write out binary floats for the first key, record the first byte offset, write out binary floats for the first keyValues, record the byte offset, and continue to the rest of the interpolators.
-The written file is the buffer file. Then a BufferView node is created for each interpolator with its byte offsets. Then input and output BufferAccessor nodes are created with byte offsets relative to the view.
+The written file is the buffer file. Then two BufferView nodes are created for each interpolator with its byte offsets for key and keyValue data. Then input and output BufferAccessor nodes are created with 0 byte offsets relative to the corresponding view.
 
 ## New fields
 
