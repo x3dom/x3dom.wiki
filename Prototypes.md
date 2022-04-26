@@ -509,3 +509,6 @@ Rendering by view3dscene:
 
 ![image](https://user-images.githubusercontent.com/6171115/165329293-40aa7f08-8bb3-4813-ad8a-bdd72bd36342.png)
 
+Rendering by InstantPlayer:
+
+![image](https://user-images.githubusercontent.com/6171115/165382023-f234f60d-d152-4e84-af93-8ceda9dadc3a.png)
