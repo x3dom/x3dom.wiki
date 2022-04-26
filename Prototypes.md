@@ -19,8 +19,8 @@ Table of Contents
   * [Overview](#overview)
   * [Generalized node functionality](#generalized-node-functionality)
   * [Files](#files)
-- [Open questions]
-  * [Inheriting Pprototypes from parents]
+- [Open questions](#open-questions)
+  * [Inheriting prototypes from parents](#inheriting-prototypes-from-parents)
 
 ## Introduction
 
