@@ -19,6 +19,8 @@ Table of Contents
   * [Overview](#overview)
   * [Generalized node functionality](#generalized-node-functionality)
   * [Files](#files)
+- [Open questions]
+  * [Inheriting Pprototypes from parents]
 
 ## Introduction
 
@@ -430,3 +432,80 @@ https://github.com/x3dom/x3dom/blob/master/src/NodeNameSpace.js
 https://github.com/x3dom/x3dom/blob/master/src/nodes/Core/X3DNode.js
 
 - in .addChild(): inserts both the type node and an internal switch node which includes hidden helper nodes of proto instances.
+
+## Open questions
+
+### Inheriting prototypes from parents
+
+Prototypes have their own execution context. Each execution context has an array of prototype declaration which are defined in the execution context. It turns out that some/most(?) x3d browsers inherit defined prototypes from parent contexts. These prototypes are then additionally available for instancing. The spec. does not require this but it seems common practice.
+
+Here is a test scene by Doug Sanden:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE X3D PUBLIC "ISO//Web3D//DTD X3D 3.0//EN" "http://www.web3d.org/specifications/x3d-3.0.dtd">
+<X3D profile='Immersive' >
+<Scene>
+
+<ProtoDeclare name='Thing'>
+ <ProtoInterface/>
+ <ProtoBody>
+  <Shape>
+   <Appearance>
+    <Material diffuseColor='1 0 0' />
+   </Appearance>
+   <Sphere/>
+  </Shape>
+ </ProtoBody>
+</ProtoDeclare>
+
+<ProtoDeclare name='NestedDuo'>
+ <ProtoInterface/>
+ <ProtoBody>
+ <Group>
+  <Transform translation='-1 0 0'>
+   <ProtoInstance name='Thing' />
+  </Transform>
+
+  <ProtoDeclare name='Thing'>
+   <ProtoInterface/>
+   <ProtoBody>
+   <Shape>
+   <Appearance>
+    <Material diffuseColor='0 0 1' />
+   </Appearance>
+   <Box/>
+  </Shape>
+  </ProtoBody>
+  </ProtoDeclare>
+
+  <Transform translation='1 0 0'>
+    <ProtoInstance name='Thing' />
+  </Transform>
+  </Group>
+  </ProtoBody>
+ </ProtoDeclare>
+
+ <ProtoInstance name='NestedDuo' />
+
+<!-- experiment below -->
+<Transform translation='0 -2 0'>
+ <ProtoInstance name='Thing' />
+</Transform>
+
+</Scene>
+</X3D>
+```
+
+Rendering by titania:
+
+![image](https://user-images.githubusercontent.com/6171115/165328428-84eff000-ee75-4dd6-b74a-9c925751d279.png)
+
+Rendering by freewrl:
+
+![image](https://user-images.githubusercontent.com/6171115/165328773-ecd68a23-d329-414f-a9a2-fb7ac7aaee9a.png)
+
+Rendering by view3dscene:
+
+![image](https://user-images.githubusercontent.com/6171115/165329293-40aa7f08-8bb3-4813-ad8a-bdd72bd36342.png)
+
