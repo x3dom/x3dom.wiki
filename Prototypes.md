@@ -437,7 +437,23 @@ https://github.com/x3dom/x3dom/blob/master/src/nodes/Core/X3DNode.js
 
 ### Inheriting prototypes from parents
 
-Prototypes have their own execution context. Each execution context has an array of prototype declaration which are defined in the execution context. It turns out that some/most(?) x3d browsers inherit defined prototypes from parent contexts. These prototypes are then additionally available for instancing. The spec. does not require this but it seems common practice.
+Prototypes have their own execution context. Each execution context has an array of prototype declaration which are defined in the execution context. It turns out that some/most(?) x3d browsers inherit defined prototypes from parent contexts. These prototypes are then additionally available for instancing. The spec. seems to require this:
+
+> https://www.web3d.org/documents/specifications/19775-1/V4.0/Part01/concepts.html#Prototypescopingrules
+>
+> "A prototype may be instantiated in a file anywhere after the completion
+> of the prototype definition."
+>
+> If the specs meant what you are suggesting --protos are self contained
+> including proto definitions-- then it would have said "context" rather than
+> "file"
+>
+> "Prototype definitions appearing inside a prototype definition ( i.e.,
+> nested) are local to the enclosing prototype. "
+>
+> - refinement of the above file order rule.
+
+
 
 Here is a test scene by Doug Sanden:
 
