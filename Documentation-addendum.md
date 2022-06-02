@@ -27,6 +27,10 @@ https://github.com/x3dom/x3dom/issues/632
 
 https://github.com/x3dom/x3dom/issues/638
 
+### onvolumechanged
+
+for bounded nodes, has box volume in event data
+
 ## Runtime
 
 Some additional runtime methods are available.
@@ -44,3 +48,7 @@ called every time an automatic view animation is triggered, eg. for recentering,
 ### runtime.onAnimationFinished()
 
 called every time an automatic view animation ends, eg. after recentering, or changing viewpoints
+
+### runtime.getBBox(dom)
+
+returns the min and max positions of the node's bounding box.
