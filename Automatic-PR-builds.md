@@ -1,3 +1,5 @@
+This is obsolete and not available anymore but left on the wiki for historical reasons.
+
 # Introduction
 
 Using github it is convenient to fork x3dom and then use the online
