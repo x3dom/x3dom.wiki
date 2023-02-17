@@ -30,7 +30,7 @@ It will also automatically run the build (since it looks for the package.json fi
 
 After the build is finished click on the `> dist` folder in the file explorer on the left to expand. The folder has all the freshly built files including the various `x3dom.js` files.
 
-Choose a file, Right click and download.
+Choose a file, right click and download.
 
 ## Stop Codespace
 
