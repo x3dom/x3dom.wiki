@@ -14,7 +14,7 @@ Use the Fork button in the upper right to fork the project to your own github ac
 
 By default the master branch is selected. You can select another branch or tag from the upper right to go back in time. Online node based building is only supported by v. 1.8.2 or later.
 
-For more fine grained time travel, click on the small clock icon with commits. It is a link to the changes (commits) in chronological order. In the list click on the blue, 7 character id to see the details of the change.
+For more fine grained time travel, click on the small clock icon with commits in the upper right. It is a link to the changes (commits) in chronological order. In the list click on the blue, 7 character id to see the details of the change.
 
 From the details page, click on `Browse files` which shows the project with all files at the time of this change.
 
@@ -26,7 +26,7 @@ Click on the green `Code` button, then on `Codespaces`.
 
 Click on the `+` to launch a Codespace. It will automatically fetch the repo at the currently selected state, and take a little bit to show in a new tab.
 
-It will also automatically run the buid (since it looks for the package.json file). You can watch the build progress in the terminal window on the tab.
+It will also automatically run the build (since it looks for the package.json file). You can watch the build progress in the terminal window on the tab.
 
 After the build is finished click on the `> dist` folder in the file explorer on the left to expand. The folder has all the freshly built files including the various `x3dom.js` files.
 
