@@ -24,7 +24,7 @@ Github has Codespaces which is a fully featured online IDE which can run builds.
 
 Click on the green `Code` button, then on `Codespaces`.
 
-Click on the `+` to launch a Codespace. It will automatically fetch the repo at the currently selected state, and take a little bit to show in a new tab.
+Click on the `+` to launch a Codespace. It will automatically fetch the repo at the currently selected state, and then take a little bit to show in a new tab.
 
 It will also automatically run the build (since it looks for the package.json file). You can watch the build progress in the terminal window on the tab.
 
