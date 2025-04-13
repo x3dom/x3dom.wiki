@@ -34,3 +34,15 @@ X3DOM currently supports the ratified mesh compression glTF extensions. Other re
 Tile content can be styled according to rules defined in a 3D Tiles specific style language. Styling can be separated into its own category of functionality. For this phase of the project  styling is considered a next level capability and not an immediate focus.
 
 Since the 3D Tiles spec. is designed with massive datasets in mind, managing such datasets in an efficient manner is part of its intended functionality. There are a few recommended strategies requiring dedicated attention in an optimization category.
+
+# Resources
+
+## Specfication
+
+https://github.com/CesiumGS/3d-tiles/tree/main/specification
+
+
+## Examples
+
+https://github.com/CesiumGS/3d-tiles/blob/main/RESOURCES.md#sample-data
+glTF examples
