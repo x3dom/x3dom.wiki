@@ -52,6 +52,112 @@ Google Photorealistic Tiles in Cesium
 
 https://sandcastle.cesium.com/standalone.html#c=tVZbb9s2FP4rRDagDmDTku/y3GC9BGmBbAnadHvxQyjpWCZCkQJJ2fGC/PcdUlIs10m6AVuAJOS5n+9cqERJY8mGwxY0eUskbMkHMLzM6R+e1lmeJP7+QUnLuAS9POmSh6UkxPIcBFLmZMWEga6jMclzZrmSbaJJQMJvKoVrntyBbrNiZuCS7UAfszJQCeogrQ7os5IXFe1aqw1H1s2uAHpxdXVxee5V+n1yswaSCRUDSRUYIpXFnCAlVhFH46YQ6C5txA2XCRCLStdrZZUGJrixPCHDj+SGC7SAAqJMUQa0xvx9ZM7+PtTH01+WSE88kg9Vtl2SsBw0I48IaoUuCnkW3YBGD0yc37MsQxkHF0oNaVDZ8YrUgHUV6HioU8CgZA1sq0YfmLZ4YnLYcWKE9AbTMBhEAzoLh8PZaDIZdmvGaDgJJuMpDSbhOJyNZ+OaMZxGw/E0pNPZZDYJxqNK4dT/VZoDVv3I7SdgKZfZNbfJ+osSonY+ptNoFEwG00kYBeE0ihrfAR1iUMNREE1Hg2g2mo4nNSugQRBE4WwaRLMwCqPZOBiNniKokcU6nUsWCyAaJJYdXfuSmbtdgyke39lcmWINGm9rtUVErS6hMfAuTV8q8VJavatauqqhdVSwaIFtGbdN1gmqWrhQKhNwaGr48aZSqarlO+tKip2PslIgdetqbAzpWrE02JVbbteNwAvRUUK+YizO0m09Erek0KrALtoRtfKcen59+LpM0A5RhSubcY3/6uDQKmKF4X7Dacj+xJCqiC6eBtAB6YviC1IPNC00z7nlG4yRpWmnRs1JPGKS2BqkgzOj9OkeWyWACpV1bs8dgwjl++jF2atN1iH+/ODNPd56F/uRc8m77SKwYN4TtAZrTl4eOp+SBsFcEp+AZ2v7mviXA0nXnr65VqVM/AiXRYr90dbo1Km/Ove/l3mMe/YpC9oOv433j2N6ztphfk/Q1T19J1Vyp0pLrWbJ3V7NydXDoJSImXsbUpWUOe4DmoE9F+CO73efU3whapnliVP73jIrCrF7z6WrtNl76DaWnc4Km6FT+ZO4/nDp7qtaY8hXpJXVmpmrrbyux6DjlE5rQUK+jwDjvYoN6I3bIe0IvBo1ZWwSzWPoHFewwv/Rg3bSPVkYuxNwVrkh5FeeF0pbUmrRobRvIcfXBRdyPy7xNbM0MabaYJX4Tw2WDw3FPYDJXaZVKdM50VnMOqNBlzS/AZ1VAVQ/BY4Zgjgno+K+RY6VxintaZyl0hwyH59xzmVR2nYITV/1cP4yHJicp6mAY789q4o5GRz4blixslblh9znnNM1Ph1wgMAKPyx623r6YiXStgH3b9Fvo75I+Ybw9O0z3yUkEcwY5KxKIb7yv2B5crboo/yRar14rjB1/BxAscblYh2eXVZMSumij9cmiOfsPDX+3oB1TXa2T29hY5XuWgRH0gd3R0nP2m236CPhWOSQgrSqlha3OQajmcwwZayfxFvoTuweT2M8GQsFHvG5dXTsctaLcSSRtGGixI+Z9tLpEk/85qdhTt54L29aST7v38K9da4Q+NrrD/wcWTxKGwn6H0DXbEFSLbn/AL1eiN8lTwhG1aUG8QUEDxft/4nhoad/jSJeD1oS762ebTc6bry1tYWZ9/uGyTRhxuIDntSfQyrvZ0wI0Lv+3w
 
+3d tiles json:
+
+```json
+{
+    "asset": {
+        "version": "1.0"
+    },
+    "geometricError": 1e+100,
+    "root": {
+        "boundingVolume": {
+            "box": [
+                0,
+                0,
+                0,
+                7972671.25,
+                0,
+                0,
+                0,
+                7972671.25,
+                0,
+                0,
+                0,
+                7945940.3928064629
+            ]
+        },
+        "geometricError": 1e+100,
+        "refine": "REPLACE",
+        "transform": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+        ],
+        "children": [
+            {
+                "boundingVolume": {
+                    "box": [
+                        0,
+                        0,
+                        0,
+                        7972671.25,
+                        0,
+                        0,
+                        0,
+                        7972671.25,
+                        0,
+                        0,
+                        0,
+                        7945940.3928064629
+                    ]
+                },
+                "geometricError": 1e+100,
+                "refine": "REPLACE",
+                "children": [
+                    {
+                        "boundingVolume": {
+                            "box": [
+                                0,
+                                0,
+                                0,
+                                7972671.25,
+                                0,
+                                0,
+                                0,
+                                7972671.25,
+                                0,
+                                0,
+                                0,
+                                7945940.3928064629
+                            ]
+                        },
+                        "geometricError": 1e+100,
+                        "content": {
+                            "uri": "/v1/3dtiles/datasets/CgA/files/UlRPVEYuYnVsa21ldGFkYXRhLnBsYW5ldG9pZD1lYXJ0aCxidWxrX21ldGFkYXRhX2Vwb2NoPTk5NixwYXRoPSxjYWNoZV92ZXJzaW9uPTYsYWxpZ25tZW50X3ZlcnNpb249Uk9DS1RSRUVfOTk2X0dPT0dMRV9EQVRVTV8yMDI1MDIwNlQxNDUzWl9nZW5lcmF0ZWRfYXRfMjAyNTA0MTBUMTIwN1o.json?session=CJeq7aWcp4DUgwEQtan9vwY"
+                        }
+                    }
+                ],
+                "extras": {
+                    "comment": "path = ''"
+                }
+            }
+        ]
+    },
+    "extensionsUsed": [
+        "3DTILES_content_gltf"
+    ],
+    "extensionsRequired": [
+        "3DTILES_content_gltf"
+    ]
+}
+```
+
+glTF
+
 ```json
 {"asset":{"version":"2.0","generator":"draco_decoder","copyright":"Google;Landsat / Copernicus"},"scenes":[{"nodes":[0]}],"scene":0,"nodes":[{"mesh":0,"translation":[-2677849.0882415022,3866018.9263961655,4301425.3936478831]}],"meshes":[{"primitives":[{"attributes":{"POSITION":1,"TEXCOORD_0":2},"indices":0,"mode":4,"material":0,"extensions":{"KHR_draco_mesh_compression":{"bufferView":0,"attributes":{"POSITION":0,"TEXCOORD_0":1}}}}]}],"accessors":[{"componentType":5121,"count":705,"type":"SCALAR"},{"componentType":5126,"count":164,"max":[11119.515625,6236.61181640625,7341.33154296875],"min":[-8510.4248046875,-9821.748046875,-11322.044921875],"type":"VEC3"},{"componentType":5126,"count":164,"type":"VEC2"}],"materials":[{"pbrMetallicRoughness":{"baseColorTexture":{"index":0,"texCoord":0},"baseColorFactor":[1,1,1,1],"metallicFactor":1,"roughnessFactor":1},"emissiveFactor":[0,0,0],"alphaMode":"OPAQUE","extensions":{"KHR_materials_unlit":{}}}],"textures":[{"source":0,"sampler":0}],"samplers":[{"wrapS":33071,"wrapT":33071}],"images":[{"bufferView":1,"mimeType":"image/jpeg"}],"bufferViews":[{"buffer":0,"byteOffset":0,"byteLength":836},{"buffer":0,"byteOffset":836,"byteLength":24376}],"buffers":[{"byteLength":25212}],"extensionsRequired":["KHR_draco_mesh_compression","KHR_materials_unlit"],"extensionsUsed":["KHR_draco_mesh_compression","KHR_materials_unlit"]}
 ```
