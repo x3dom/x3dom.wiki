@@ -386,12 +386,31 @@ This creates a cube centered at the origin (the center of the Earth), with exten
 
 ---
 
-## 📚 Additional Notes
+You're right to question whether the 3D Tiles specification explicitly defines the coordinate system (CRS — Coordinate Reference System) used for the values in `boundingVolume.box`. While the 3D Tiles specification doesn't mandate a single CRS like ECEF, there are strong indicators — both from the spec itself and from practical implementations like Google Photorealistic 3D Tiles — that Earth-Centered, Earth-Fixed (ECEF) coordinates are typically used when the `box` representation appears in global 3D tilesets.
 
-- If you need to convert between ECEF and geodetic coordinates (Lat/Lon/Alt), you can use standard geospatial libraries like:
-  - CesiumJS (for web apps)
-  - PROJ (for native apps)
-  - Pyproj (for Python)
-  - MATLAB or C++ geodesy libraries
+snip
 
-If you're interested, I can provide code to convert ECEF ↔︎ Lat/lon/alt in Python or JavaScript.
+## 🧭 Community Consensus
+
+Within the Cesium developer community and implementers of 3D Tiles:
+
+- When boundingVolume.box is used: Units are meters and reference system is usually ECEF (EPSG:4978).
+- When boundingVolume.region is used: Coordinates are geodetic (radians for lat/lon, meters for height).
+
+This is also how CesiumJS, the reference implementation, interprets these values.
+
+---
+
+## 📝 Conclusion
+
+You are correct in noting that the 3D Tiles spec does **not explicitly prescribe the CRS** used for bounding volumes. But the consistent alignment of:
+- Real-world tilesets (like Google's)
+- The coordinate ranges observed
+- The identities of transform matrices used in global tiles
+- Viewer expectations in Cesium and related tools
+
+→ All indicate that:
+
+> **boundingVolume.box values (center and axes) are typically expressed in ECEF coordinates using meters, particularly in global 3D Tiles datasets like Google's Photorealistic 3D Tiles.**
+
+So while this is a strong convention and highly recommended for global datasets, it's not a strict rule of the spec — downstream software may interpret bounding volumes in other CRSs if documented and transformed appropriately.
